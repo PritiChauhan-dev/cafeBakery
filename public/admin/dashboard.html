@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | MOM'S CAFE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">M.</span>
+            <div>
+                <h2>MOM'S CAFE</h2>
+                <small>ADMIN PANEL</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="#inquiries">Customer Inquiries</a>
+        </nav>
+
+        <button id="logout-button" class="logout-button">
+            Logout
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="welcome-label">WELCOME BACK</p>
+                <h1>Admin Dashboard</h1>
+                <p class="subtitle">Manage your cafe inquiries in one place.</p>
+            </div>
+
+            <button id="refresh-button" class="refresh-button">
+                ↻ Refresh
+            </button>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Inquiries</p>
+                <h2 id="total-inquiries">0</h2>
+                <span>All customer messages</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Latest Inquiry</p>
+                <h2 id="latest-inquiry">--</h2>
+                <span>Most recent submission</span>
+            </div>
+
+        </section>
+
+        <section class="inquiries-section" id="inquiries">
+
+            <div class="section-header">
+                <div>
+                    <h2>Customer Inquiries</h2>
+                    <p>View messages received from your website.</p>
+                </div>
+            </div>
+            <div class="search-wrapper">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="search"
+                    id="inquiry-search"
+                    placeholder="Search by name, email or phone..."
+                    aria-label="Search customer inquiries"
+                >
+            </div>
+
+            <div id="inquiry-message" aria-live="polite"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inquiries-table">
+                        <tr>
+                            <td colspan="5" class="loading-cell">
+                                Loading inquiries...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 MOM'S CAFE & BAKERY. All rights reserved.
+        </footer>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
